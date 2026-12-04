@@ -1,0 +1,18 @@
+Gmarket Sans (G마켓 산스) — 서체 안내
+=====================================
+
+출처(공식 배포): https://corp.gmarket.com/fonts/
+배포 파일: https://corp.gmarket.com/fonts/GmarketSansTTF.zip (Light / Medium / Bold, TTF)
+받은 날짜: 2026-12-04
+
+라이선스: G마켓 공식 페이지 설명대로 "누구나 아무 제약 없이 쉽게 사용할 수 있습니다."
+        (상업적 사용·수정·재배포 제한 없음. 별도 라이선스 문서는 배포 zip에 포함되어 있지 않음.)
+
+이 폴더의 파일
+- GmarketSansTTFMedium.ttf : Pillow(build.py) 조판용 본문 폰트
+- GmarketSansTTFBold.ttf   : 굵은 제목·메모·외침용
+- GmarketSansTTFMedium.woff / GmarketSansTTFBold.woff :
+  위 TTF를 fontTools로 WOFF 변환한 웹폰트. index.html의 @font-face가 상대경로로 불러온다
+  (CDN 미사용 · 오프라인에서도 표시).
+
+공용 사본: /workspace/assets/fonts/ 에도 같은 TTF 3종(Light 포함)과 원본 zip이 있다.

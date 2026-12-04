@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="ko" data-lang="ko" data-mode="scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>새벽 3시의 작은 불씨 · 8컷 웹툰 | A Small Ember at 3 A.M.</title>
+<meta name="description" content="잠이 안 와서 통장을 봤다. 그 밤 노트북에서 작은 불씨가 켜졌다. AI 부업·공모전 도전기를 담은 8컷 웹툰 — 스크롤 정주행과 한 컷씩 넘기기, 한국어/영어 자막, 로파이 사운드.">
+<meta name="theme-color" content="#080b14">
+<meta property="og:title" content="새벽 3시의 작은 불씨 — 8컷 웹툰">
+<meta property="og:description" content="새벽 3시, 잠이 안 와서 통장을 봤다. 그날 밤 노트북에서 작은 불씨가 켜졌다. AI 부업·공모전 도전기 8컷.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="cuts/01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0e18'/%3E%3Cpath d='M32 12c6 8 12 12 12 21a12 12 0 1 1-24 0c0-9 6-13 12-21Z' fill='%23ff9a3c'/%3E%3Ccircle cx='29' cy='36' r='2' fill='%23220f04'/%3E%3Ccircle cx='36' cy='36' r='2' fill='%23220f04'/%3E%3C/svg%3E">
+<style>
+  /* G마켓 산스(Gmarket Sans) — 공식 배포본(corp.gmarket.com)에서 받은 TTF를 WOFF로 변환해 동봉.
+     오프라인·CSP 환경에서도 열리도록 원격 CDN 없이 상대경로만 쓰고, 아래 시스템 폰트를 폴백으로 둔다. */
+  @font-face{
+    font-family:"Gmarket Sans";
+    src:local("Gmarket Sans TTF"),local("GmarketSansTTFMedium"),url("fonts/GmarketSansTTFMedium.woff") format("woff");
+    font-weight:400 600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:"Gmarket Sans";
+    src:local("Gmarket Sans TTF Bold"),local("GmarketSansTTFBold"),url("fonts/GmarketSansTTFBold.woff") format("woff");
+    font-weight:700 900; font-style:normal; font-display:swap;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#080b14; --bg2:#0d1220; --ink:#f6eee1; --ink2:#cfc4b5; --muted:#8d8798;
+    --ember:#ff9a3c; --ember2:#ffc46b; --gold:#f0c07a; --line:rgba(255,255,255,.09);
+    --panel:#0c1018; --r:22px;
+  }
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    font-family:"Gmarket Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",Segoe UI,Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(900px 600px at 12% -8%, rgba(255,154,60,.16), transparent 62%),
+      radial-gradient(760px 520px at 92% 0%, rgba(94,120,255,.10), transparent 60%),
+      radial-gradient(900px 700px at 50% 108%, rgba(255,120,60,.10), transparent 62%),
+      linear-gradient(180deg,#080b14,#0a0e19 45%,#080b14);
+  }
+  body::after{ /* 필름 그레인 */
+    content:""; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  }
+  img{display:block}
+
+  /* ---------- 진행바 ---------- */
+  #prog{position:fixed; top:0; left:0; height:3px; width:0%; z-index:80;
+    background:linear-gradient(90deg,#ff7a2f,var(--ember2)); box-shadow:0 0 14px rgba(255,154,60,.7); transition:width .12s linear}
+
+  /* ---------- 헤더 ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:70;
+    display:flex; align-items:center; gap:14px; padding:14px 20px 24px;
+    background:linear-gradient(180deg,rgba(8,11,20,.97) 0%,rgba(8,11,20,.88) 52%,rgba(8,11,20,.45) 80%,rgba(8,11,20,0) 100%);
+  }
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand .mark{width:34px; height:34px; flex:0 0 auto; border-radius:11px; display:grid; place-items:center;
+    background:radial-gradient(circle at 40% 30%,#ffb35c,#e8631f); box-shadow:0 6px 18px rgba(255,120,40,.35)}
+  .brand .mark svg{width:19px; height:19px}
+  .brand b{display:block; font-size:14px; letter-spacing:-.02em; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand span{display:block; font-size:10.5px; color:var(--muted); letter-spacing:.14em}
+  .ctrl{margin-left:auto; display:flex; align-items:center; gap:8px}
+  .seg{display:inline-flex; background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:999px; padding:3px}
+  .seg button{border:0; background:transparent; color:var(--muted); font:inherit; font-size:12px; font-weight:800;
+    letter-spacing:.02em; padding:6px 11px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:.18s}
+  .seg button[aria-pressed="true"]{background:var(--ink); color:#0b0e18}
+  .seg button:focus-visible,.iconbtn:focus-visible{outline:2px solid var(--ember); outline-offset:2px}
+  .iconbtn{border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ink);
+    height:34px; padding:0 12px; border-radius:999px; font:inherit; font-size:12px; font-weight:750; cursor:pointer;
+    display:inline-flex; align-items:center; gap:6px; transition:.18s; white-space:nowrap}
+  .iconbtn:hover{background:rgba(255,255,255,.1)}
+  .iconbtn[aria-pressed="true"]{border-color:rgba(255,154,60,.55); color:var(--ember2); background:rgba(255,154,60,.12)}
+  .iconbtn svg{width:15px; height:15px}
+  @media(max-width:720px){
+    header{padding:10px 12px; gap:8px; flex-wrap:wrap}
+    .brand b{font-size:12.5px} .brand span{display:none}
+    .ctrl{gap:6px} .seg button{padding:5px 9px; font-size:11.5px} .iconbtn{padding:0 10px; height:32px}
+    .iconbtn .lbl{display:none}
+  }
+
+  main{position:relative; z-index:2; padding:0 16px 40px}
+
+  /* ---------- 인트로 ---------- */
+  .intro{max-width:760px; margin:0 auto; padding:112px 4px 30px; text-align:center}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:800; letter-spacing:.16em;
+    color:var(--gold); background:rgba(255,154,60,.09); border:1px solid rgba(255,154,60,.22);
+    padding:7px 14px; border-radius:999px}
+  .kicker i{width:6px; height:6px; border-radius:50%; background:var(--ember); box-shadow:0 0 0 4px rgba(255,154,60,.16)}
+  h1{margin:18px 0 10px; font-size:clamp(32px,6.4vw,54px); line-height:1.14; letter-spacing:-.045em; font-weight:900}
+  h1 em{font-style:normal; color:var(--ember2); text-shadow:0 0 32px rgba(255,154,60,.35)}
+  .en-title{margin:0; font-size:12.5px; color:var(--muted); letter-spacing:.18em; text-transform:uppercase}
+  .logline{margin:22px auto 0; max-width:34em; color:var(--ink2); font-size:clamp(14px,1.9vw,16px); letter-spacing:-.01em}
+  .logline b{color:var(--ink)}
+  .chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px}
+  .chip{font-size:11.5px; font-weight:750; color:var(--ink2); border:1px solid var(--line);
+    background:rgba(255,255,255,.04); padding:5px 12px; border-radius:999px}
+  .startrow{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:26px 0 8px}
+  .btn{border:0; border-radius:999px; font:inherit; font-weight:850; font-size:14.5px; padding:14px 26px; cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .16s, box-shadow .16s, background .16s}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .btn.primary{color:#231105; background:linear-gradient(135deg,#ffbb62,#ff8a2b); box-shadow:0 12px 28px -10px rgba(255,138,43,.8)}
+  .btn.primary:hover{box-shadow:0 16px 34px -10px rgba(255,138,43,.95)}
+  .btn.ghost{color:var(--ink); background:rgba(255,255,255,.06); border:1px solid var(--line)}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .scrollhint{margin-top:26px; font-size:11.5px; color:#6d6879; letter-spacing:.1em}
+  .scrollhint span{display:block; margin:6px auto 0; width:1px; height:26px;
+    background:linear-gradient(var(--ember),transparent); animation:drop 1.8s ease-in-out infinite}
+  @keyframes drop{0%,100%{opacity:.2; transform:translateY(-4px)}50%{opacity:1; transform:translateY(4px)}}
+
+  /* ---------- 패널 ---------- */
+  .stage{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:26px}
+  .panel{position:relative; width:100%; margin:0 auto; border-radius:var(--r); overflow:hidden;
+    background:var(--panel); box-shadow:0 34px 70px -34px #000, 0 0 0 1px rgba(255,255,255,.07)}
+  .panel img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; background:#0b0e18}
+  .panel .cap{position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center;
+    padding:12px 14px; font-size:10.5px; letter-spacing:.16em; color:rgba(255,255,255,.62);
+    background:linear-gradient(180deg,rgba(6,9,16,.55),transparent); pointer-events:none}
+  .panel .cap b{color:var(--ember2); font-weight:800}
+  .panel .cap .t{font-variant-numeric:tabular-nums}
+
+  /* 영어 자막 오버레이 */
+  .sub{position:absolute; left:0; right:0; bottom:0; padding:46px 20px 18px; pointer-events:none;
+    background:linear-gradient(to top,rgba(5,7,13,.94),rgba(5,7,13,.62) 55%,transparent);
+    opacity:0; transform:translateY(8px); transition:opacity .32s, transform .32s}
+  html[data-lang="en"] .sub{opacity:1; transform:none}
+  .sub p{margin:0; font-size:clamp(12.5px,1.7vw,15px); line-height:1.5; color:#f3ece0}
+  .sub .s-nar{font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif; color:#e8dcc8}
+  .sub .s-line{margin-top:5px; font-weight:800; color:#fff; letter-spacing:-.01em}
+  .sub .s-line::before{content:"“"; color:var(--ember2)}
+  .sub .s-line::after{content:"”"; color:var(--ember2)}
+  @media(max-width:720px){ .sub{padding:34px 14px 12px} }
+
+  /* ---------- 아웃트로 ---------- */
+  .outro{max-width:760px; margin:38px auto 0}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+    border:1px solid var(--line); border-radius:var(--r); padding:22px}
+  .clapcard{text-align:center}
+  .clapcard h2{margin:0 0 6px; font-size:17px; letter-spacing:-.02em}
+  .clapcard p{margin:0; font-size:12.5px; color:var(--muted)}
+  .clapbtn{position:relative; margin:16px auto 4px; border:1px solid rgba(255,154,60,.4); cursor:pointer;
+    background:radial-gradient(circle at 50% 0%,rgba(255,154,60,.28),rgba(255,154,60,.08));
+    color:var(--ink); border-radius:999px; padding:13px 26px; font:inherit; font-size:16px; font-weight:850;
+    display:inline-flex; align-items:center; gap:10px; transition:transform .12s, box-shadow .2s}
+  .clapbtn:hover{box-shadow:0 12px 30px -14px rgba(255,154,60,.8)}
+  .clapbtn:active{transform:scale(.96)}
+  .clapbtn .n{font-variant-numeric:tabular-nums; color:var(--ember2); font-size:18px}
+  .clapnote{font-size:11px; color:#6f6a7c; margin-top:10px !important}
+  .float1{position:absolute; left:50%; top:-6px; color:var(--ember2); font-weight:900; font-size:14px;
+    pointer-events:none; animation:floatup .9s ease-out forwards}
+  @keyframes floatup{to{transform:translate(-50%,-34px); opacity:0}}
+
+  .works{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px}
+  .work{display:block; text-decoration:none; color:inherit; background:rgba(255,255,255,.035); border:1px solid var(--line);
+    border-radius:16px; padding:16px; transition:.2s}
+  .work:hover{background:rgba(255,255,255,.075); border-color:rgba(255,255,255,.2); transform:translateY(-2px)}
+  .work .tag{font-size:10px; letter-spacing:.16em; color:var(--ember2); font-weight:800}
+  .work b{display:block; margin:6px 0 4px; font-size:14.5px; letter-spacing:-.02em}
+  .work span{font-size:12px; color:var(--muted); line-height:1.45}
+  .work .go{margin-top:10px; font-size:11.5px; color:var(--ink2); font-weight:750}
+  footer{max-width:760px; margin:26px auto 0; padding:18px 4px 0; border-top:1px solid var(--line);
+    color:#6d6879; font-size:11.5px; line-height:1.7; display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between}
+  footer b{color:#9c96a8}
+
+  /* ---------- 한 컷 모드 ---------- */
+  html[data-mode="cut"] .intro,
+  html[data-mode="cut"] .outro{display:none}
+  html[data-mode="cut"] main{padding:0 12px}
+  html[data-mode="cut"] .stage{max-width:100%; gap:0; min-height:100dvh; justify-content:center; padding:76px 0 92px}
+  html[data-mode="cut"] .stage.hidden{display:none}
+  html[data-mode="cut"] .panel{display:none; width:min(94vw, 700px, calc(100dvh - 190px)); margin:0 auto;
+    box-shadow:0 40px 90px -40px #000, 0 0 0 1px rgba(255,255,255,.08)}
+  html[data-mode="cut"] .panel.active{display:block; animation:pop .38s cubic-bezier(.2,.7,.2,1)}
+  @keyframes pop{from{opacity:0; transform:translateY(14px) scale(.985)}to{opacity:1; transform:none}}
+  /* 아웃트로도 한 컷처럼 */
+  html[data-mode="cut"] .outro.show{display:block; margin:0 auto; max-width:680px; padding:96px 4px 130px; animation:pop .38s}
+  html[data-mode="cut"] .outro.show footer{display:none}
+  html[data-mode="cut"] .outro.show .clapcard{margin-bottom:12px}
+  .cutnav{position:fixed; left:0; right:0; bottom:0; z-index:75; display:none;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom)); gap:12px; align-items:center; justify-content:center;
+    background:linear-gradient(0deg,rgba(6,9,16,.96),rgba(6,9,16,.6) 70%,transparent)}
+  html[data-mode="cut"] .cutnav{display:flex}
+  .cutnav button{border:1px solid var(--line); background:rgba(255,255,255,.07); color:var(--ink);
+    width:46px; height:46px; border-radius:50%; display:grid; place-items:center; cursor:pointer; transition:.16s}
+  .cutnav button:hover{background:rgba(255,255,255,.16)}
+  .cutnav button:disabled{opacity:.28; cursor:default}
+  .cutnav .count{font-size:12px; letter-spacing:.14em; color:var(--muted); min-width:74px; text-align:center;
+    font-variant-numeric:tabular-nums}
+  .cutnav .count b{color:var(--ink); font-size:15px}
+  .dots{display:flex; gap:6px; margin-left:6px}
+  .dots i{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.22); transition:.2s}
+  .dots i.on{background:var(--ember); box-shadow:0 0 8px rgba(255,154,60,.8); width:16px; border-radius:3px}
+  @media(max-width:720px){ .dots{display:none} }
+
+  .toast{position:fixed; left:50%; bottom:96px; transform:translate(-50%,12px); opacity:0; z-index:90;
+    background:rgba(20,24,36,.96); border:1px solid var(--line); color:var(--ink); font-size:12.5px; font-weight:700;
+    padding:10px 16px; border-radius:999px; transition:.25s; pointer-events:none}
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important; transition-duration:.001s !important}
+  }
+</style>
+</head>
+<body>
+<div id="prog" role="progressbar" aria-label="감상 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+<header>
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c3.2 4 6 6.2 6 10.2A6 6 0 1 1 6 12.2C6 8.2 8.8 6 12 2Z" fill="#3a1704"/><circle cx="10.2" cy="13.4" r="1" fill="#ffd9a8"/><circle cx="13.8" cy="13.4" r="1" fill="#ffd9a8"/></svg>
+    </div>
+    <div>
+      <b>새벽 3시의 작은 불씨</b>
+      <span>8-CUT WEBTOON · VER.A</span>
+    </div>
+  </div>
+  <div class="ctrl">
+    <div class="seg" id="modeSeg" role="group" aria-label="보기 방식">
+      <button type="button" data-mode="scroll" aria-pressed="true">정주행</button>
+      <button type="button" data-mode="cut" aria-pressed="false">한 컷씩</button>
+    </div>
+    <div class="seg" id="langSeg" role="group" aria-label="언어">
+      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="iconbtn" id="soundBtn" aria-pressed="false" aria-label="사운드 켜기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="wave1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path id="wave2" d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <span class="lbl" id="soundLbl">사운드</span>
+    </button>
+    <button type="button" class="iconbtn" id="fsBtn" aria-label="전체화면">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <span class="kicker"><i></i>AI 부업 · 공모전 도전기</span>
+    <h1>새벽 3시의<br><em>작은 불씨</em></h1>
+    <p class="en-title">A Small Ember at 3 A.M.</p>
+    <p class="logline">잠이 안 와서 통장을 봤다. 그 밤, 꺼 두었던 노트북이 혼자 켜졌다.<br>
+      손바닥만 한 불씨 하나가 <b>“10분이면 하나 더 낼 수 있어”</b>라고 말했다.</p>
+    <div class="chips">
+      <span class="chip">8컷</span><span class="chip">약 2분</span><span class="chip">KO / EN</span><span class="chip">무료 · 로그인 없음</span>
+    </div>
+    <div class="startrow">
+      <button class="btn primary" id="startScroll">1컷부터 정주행
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </button>
+      <button class="btn ghost" id="startCut">한 컷씩 보기
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="scrollhint">SCROLL<span></span></div>
+  </section>
+
+  <div class="stage" id="stage"><!-- 패널은 스크립트가 생성 --></div>
+
+  <section class="outro" id="outro">
+    <div class="card clapcard">
+      <h2>이 밤, 같이 새셨다면</h2>
+      <p>공감 박수를 한 번 보내 주세요. 잘 될 것 같은 사람에게.</p>
+      <button class="clapbtn" id="clapBtn" aria-label="공감 박수 보내기">
+        <span aria-hidden="true">👏</span> 공감 박수 <span class="n" id="clapN">0</span>
+      </button>
+      <p class="clapnote" id="clapNote">이 기기에 저장돼요 · 서버로 아무것도 보내지 않습니다</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap">
+        <h2 style="margin:0; font-size:16px; letter-spacing:-.02em">다른 작품 보기</h2>
+        <span style="font-size:11.5px; color:var(--muted)">같은 부스의 AI 부업 도구들</span>
+      </div>
+      <div class="works">
+        <a class="work" href="https://victory6451.github.io/just-5min/" target="_blank" rel="noopener">
+          <span class="tag">앱 · 실행</span>
+          <b>딱 5분 · 미루기 탈출 실행기</b>
+          <span>막막한 일을 1분+2분+2분으로 쪼개고, 5분 타이머로 바로 시작하게.</span>
+          <div class="go">열어 보기 →</div>
+        </a>
+        <a class="work" href="https://victory6451.github.io/njob-roi-judge/" target="_blank" rel="noopener">
+          <span class="tag">앱 · 판정</span>
+          <b>공모전·부업 시급 판독기</b>
+          <span>상금·확률·시간을 넣으면 기대 시급과 S/A/B/C/PASS 등급으로 직설 판정.</span>
+          <div class="go">열어 보기 →</div>
+        </a>
+        <button class="work" id="shareBtn" type="button" style="text-align:left; cursor:pointer; font:inherit; color:inherit">
+          <span class="tag">공유</span>
+          <b>이 웹툰 링크 복사</b>
+          <span>새벽에 깨어 있는 친구에게 한 컷 보내 주기.</span>
+          <div class="go">링크 복사 →</div>
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      <span><b>새벽 3시의 작은 불씨</b> · 8컷 · 버전 A</span>
+      <span>선봄 AI 박람회 출품작 · AI 이미지 + 직접 조판/코딩</span>
+      <span>© 2026 김경태</span>
+    </footer>
+  </section>
+</main>
+
+<nav class="cutnav" aria-label="컷 이동">
+  <button id="prevBtn" aria-label="이전 컷" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <div class="count" id="count"><b>01</b> / 08</div>
+  <button id="nextBtn" aria-label="다음 컷" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------------------------------------------------------- 이야기 데이터 */
+  var STORY = [
+    {no:1, time:"AM 03:02",
+     ko:{nar:"통장 잔고를 확인했다. 잠이 확 달아났다.", quote:"“4,120원. 커피 한 잔이면 끝이네.”"},
+     en:{nar:"Checked my bank balance. Suddenly I wasn't sleepy at all.", quote:"“4,120 won left. One coffee and I'm done.”"},
+     alt:"새벽 3시, 어두운 방 책상에 엎드려 잠든 남자. 노트북과 커피잔, 구겨진 종이들."},
+    {no:2, time:"AM 03:11",
+     ko:{nar:"꺼 둔 노트북이 혼자 켜졌다.", line:"자지 마. 10분이면 공모전 하나 더 낼 수 있어."},
+     en:{nar:"The laptop I'd shut off turned itself on.", line:"Don't sleep. Ten minutes and you can enter one more contest."},
+     alt:"노트북 키보드 위에 나타난 작은 불꽃 요정. 옆에서 잠든 남자."},
+    {no:3, time:"AM 03:24",
+     ko:{nar:"손바닥만 한 불꽃이, 이상하게 든든했다.", line:"나는 불씨. 네 아이디어에 불을 붙여 줄게."},
+     en:{nar:"A flame the size of my palm. Somehow it felt reassuring.", line:"I'm Ember. I'll set fire to those ideas in your head."},
+     alt:"손바닥 위의 작은 불꽃을 눈을 크게 뜨고 바라보는 남자."},
+    {no:4, time:"AM 03:48",
+     ko:{nar:"검색만 하던 밤에, 처음으로 지원서를 쓰기 시작했다.", line:"공모전 12개 · 마감 임박 3"},
+     en:{nar:"That night I stopped searching and started writing an application.", line:"12 contests open · 3 closing soon"},
+     alt:"연필을 잡고 공책에 무언가를 쓰는 남자. 옆에서 불꽃이 함께 본다. 바닥엔 노란 메모들."},
+    {no:5, time:"AM 04:20",
+     ko:{nar:"새벽 4시 20분, 손이 멈췄다.", line:"탈락 메일... 세 통째."},
+     en:{nar:"4:20 a.m. My hand stopped.", line:"Three rejection emails."},
+     alt:"눈을 비비며 지친 표정으로 앉아 있는 남자. 주변에 구겨진 종이들이 가득하다."},
+    {no:6, time:"AM 06:15",
+     ko:{nar:"당선 메일 한 통. 새벽 6시 15분.", line:"붙었어! 이거 붙었어!"},
+     en:{nar:"One acceptance email. 6:15 a.m.", line:"I got in! I actually got in!"},
+     alt:"주먹을 불끈 쥐고 환하게 웃는 남자. 책상엔 완성된 그림책과 작은 점토 인형들."},
+    {no:7, time:"AM 07:10",
+     ko:{nar:"새벽 7시 10분, 창밖이 밝아지고 있었다.", line:"이제 좀 자. 해 뜨면 또 할 거 있잖아."},
+     en:{nar:"7:10 a.m. The window was already glowing.", line:"Now get some sleep. Sunrise means there's more to do, right?"},
+     alt:"창가에 서서 두 손으로 불꽃을 감싸 든 남자의 뒷모습. 창밖은 새벽 도시의 일출."},
+    {no:8, time:"AM 08:05",
+     ko:{nar:"부업 수익: 아직 0원. 그래도 노트북은 오늘도 켜져 있다.", line:"이렇게 된 거, 1등까지 가보자고!"},
+     en:{nar:"Side income: still 0 won. The laptop is on again tonight.", line:"Well then — let's go all the way to first place!"},
+     alt:"아침 햇살 속에서 두 팔을 번쩍 든 남자. 어깨에 불꽃이 붙어 함께 기뻐한다."}
+  ];
+  var TOTAL = STORY.length;
+
+  var root = document.documentElement;
+  var stage = document.getElementById("stage");
+  var outro = document.getElementById("outro");
+  var prog = document.getElementById("prog");
+  var cutnav = document.querySelector(".cutnav");
+  var countEl = document.getElementById("count");
+  var dotsEl = document.getElementById("dots");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var toastEl = document.getElementById("toast");
+
+  /* ---------------------------------------------------------------- 패널 생성 */
+  var panels = [];
+  STORY.forEach(function(c, i){
+    var fig = document.createElement("figure");
+    fig.className = "panel";
+    fig.id = "cut-" + c.no;
+    fig.dataset.no = c.no;
+    fig.dataset.time = c.time;
+
+    var img = document.createElement("img");
+    img.src = "cuts/" + String(c.no).padStart(2, "0") + ".jpg";
+    img.alt = c.alt;
+    img.width = 1080; img.height = 1080;
+    img.loading = i < 2 ? "eager" : "lazy";
+    img.decoding = "async";
+
+    var cap = document.createElement("div");
+    cap.className = "cap";
+    cap.innerHTML = "<b>CUT " + String(c.no).padStart(2, "0") + "</b><span class='t'>" + c.time + "</span>";
+
+    var sub = document.createElement("div");
+    sub.className = "sub";
+    var en = c.en;
+    sub.innerHTML = "<p class='s-nar'>" + esc(en.nar) + "</p>" +
+      (en.line ? "<p class='s-line'>" + esc(en.line) + "</p>" : "");
+
+    fig.appendChild(img); fig.appendChild(cap); fig.appendChild(sub);
+    fig.style.cursor = "pointer";
+    fig.title = "한 컷으로 크게 보기";
+    fig.addEventListener("click", function(){
+      if (mode !== "scroll") return;
+      index = i; setMode("cut", {index: i}); showSlide(i);
+    });
+    stage.appendChild(fig);
+    panels.push(fig);
+
+    var dot = document.createElement("i");
+    dotsEl.appendChild(dot);
+  });
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  /* ---------------------------------------------------------------- 상태 */
+  var mode = "scroll";
+  var lang = "ko";
+  var index = 0;              // 한 컷 모드 현재 인덱스 (0..TOTAL, TOTAL=아웃트로)
+  var slides = panels.concat([outro]);
+
+  function jumpTop(){
+    var de = document.documentElement, prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    de.style.scrollBehavior = prev;
+  }
+
+  function setMode(m, opts){
+    opts = opts || {};
+    mode = m;
+    root.dataset.mode = m;
+    Array.prototype.forEach.call(document.querySelectorAll("#modeSeg button"), function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.mode === m));
+    });
+    if (m === "cut") {
+      panels.forEach(function(f){ f.style.opacity = ""; f.style.transform = ""; });
+      if (opts.index != null) index = opts.index;
+      showSlide(index);
+      if (opts.scrollTop !== false) jumpTop();
+      cutnav.style.display = "flex";
+      updateProgress();
+    } else {
+      slides.forEach(function(s){ s.classList.remove("active","show"); });
+      updateProgress();
+    }
+  }
+
+  function showSlide(i){
+    slides.forEach(function(s, k){
+      s.classList.remove("active","show");
+      if (k === i) {
+        if (s === outro) { s.classList.add("show"); } else { s.classList.add("active"); }
+      }
+    });
+    stage.classList.toggle("hidden", i >= TOTAL);
+    Array.prototype.forEach.call(dotsEl.children, function(d, k){
+      d.className = (k === Math.min(i, TOTAL - 1)) ? "on" : "";
+    });
+    countEl.innerHTML = (i >= TOTAL) ? "<b>END</b> / 08"
+      : "<b>" + String(i + 1).padStart(2, "0") + "</b> / " + String(TOTAL).padStart(2, "0");
+    prevBtn.disabled = (i <= 0);
+    nextBtn.disabled = false;
+    updateProgress();
+    if (i < TOTAL) {
+      var img = slides[i].querySelector("img");
+      if (img && !img.complete) { img.loading = "eager"; }
+    }
+  }
+
+  function step(d){
+    if (mode !== "cut") return;
+    var n = Math.max(0, Math.min(TOTAL, index + d));
+    if (n === index) return;
+    index = n;
+    showSlide(index);
+    sfx.page();
+    // 마지막 컷 이후에는 살짝 스크롤을 올려 카드가 보이게
+    if (index === TOTAL) { jumpTop(); }
+  }
+
+  function updateProgress(){
+    var pct = 0;
+    if (mode === "cut") {
+      pct = ((index + 1) / (TOTAL + 1)) * 100;
+    } else {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    }
+    prog.style.width = pct.toFixed(2) + "%";
+    prog.setAttribute("aria-valuenow", String(Math.round(pct)));
+  }
+
+  window.addEventListener("scroll", function(){ if (mode === "scroll") updateProgress(); }, {passive:true});
+  window.addEventListener("resize", updateProgress);
+
+  /* ---------------------------------------------------------------- 사운드 (Web Audio, 외부 파일 없음) */
+  var Sound = (function(){
+    var ac = null, master = null, padBus = null, wet = null, noiseSrc = null;
+    var on = false, timer = null, step = 0, noiseBuf = null;
+    var CH = [
+      [220.00, 261.63, 329.63, 392.00],   // Am9
+      [174.61, 220.00, 261.63, 329.63],   // Fmaj7
+      [196.00, 246.94, 293.66, 369.99],   // G
+      [164.81, 196.00, 246.94, 293.66]    // Em7
+    ];
+
+    function impulse(seconds, decay){
+      var rate = ac.sampleRate, len = Math.floor(rate * seconds);
+      var buf = ac.createBuffer(2, len, rate);
+      for (var ch = 0; ch < 2; ch++){
+        var d = buf.getChannelData(ch);
+        for (var i = 0; i < len; i++){
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+        }
+      }
+      return buf;
+    }
+
+    function init(){
+      if (ac) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ac = new AC();
+      master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+
+      var conv = ac.createConvolver(); conv.buffer = impulse(2.6, 2.6);
+      wet = ac.createGain(); wet.gain.value = 0.5; wet.connect(conv); conv.connect(master);
+
+      padBus = ac.createGain(); padBus.gain.value = 0.16;
+      padBus.connect(master); padBus.connect(wet);
+
+      // 빈티지 노이즈(바이닐)
+      var len = ac.sampleRate * 2;
+      noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
+      var nd = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) nd[i] = (Math.random() * 2 - 1) * 0.5;
+      noiseSrc = ac.createBufferSource(); noiseSrc.buffer = noiseBuf; noiseSrc.loop = true;
+      var nf = ac.createBiquadFilter(); nf.type = "lowpass"; nf.frequency.value = 1400;
+      var ng = ac.createGain(); ng.gain.value = 0.035;
+      noiseSrc.connect(nf); nf.connect(ng); ng.connect(master);
+      noiseSrc.start();
+    }
+
+    function chord(freqs, t0, dur){
+      freqs.forEach(function(f, i){
+        var o = ac.createOscillator();
+        o.type = i === 0 ? "triangle" : "sine";
+        o.frequency.value = f * (1 + (i - 1.5) * 0.0009);
+        var g = ac.createGain();
+        var peak = i === 0 ? 0.5 : 0.34;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(peak, t0 + 1.1);
+        g.gain.setValueAtTime(peak, t0 + dur * 0.55);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.6);
+        var lp = ac.createBiquadFilter(); lp.type = "lowpass";
+        lp.frequency.setValueAtTime(760, t0);
+        lp.frequency.linearRampToValueAtTime(1150, t0 + dur * 0.6);
+        lp.Q.value = 0.4;
+        o.connect(g); g.connect(lp); lp.connect(padBus);
+        o.start(t0); o.stop(t0 + dur + 0.8);
+      });
+    }
+
+    function loop(){
+      if (!ac || !on) return;
+      var t0 = ac.currentTime + 0.05;
+      var dur = 3.6;
+      chord(CH[step % CH.length], t0, dur);
+      step++;
+      timer = setTimeout(loop, dur * 1000);
+    }
+
+    return {
+      toggle: function(cb){
+        init();
+        if (!ac) { cb(false); return; }
+        if (ac.state === "suspended") ac.resume();
+        on = !on;
+        if (on) {
+          master.gain.cancelScheduledValues(ac.currentTime);
+          master.gain.setValueAtTime(master.gain.value, ac.currentTime);
+          master.gain.linearRampToValueAtTime(0.5, ac.currentTime + 1.2);
+          step = 0; loop();
+        } else {
+          master.gain.cancelScheduledValues(ac.currentTime);
+          master.gain.setValueAtTime(master.gain.value, ac.currentTime);
+          master.gain.linearRampToValueAtTime(0, ac.currentTime + 0.5);
+          clearTimeout(timer);
+        }
+        cb(on);
+      },
+      isOn: function(){ return on; }
+    };
+  })();
+
+  /* 효과음 (사운드가 켜져 있을 때만) */
+  var sfx = (function(){
+    var ac = null;
+    function ctx(){
+      if (!Sound.isOn()) return null;
+      if (!ac) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ac = new AC();
+      }
+      if (ac.state === "suspended") ac.resume();
+      return ac;
+    }
+    function burst(dur, f0, f1, gain, type){
+      var a = ctx(); if (!a) return;
+      var len = Math.floor(a.sampleRate * dur);
+      var buf = a.createBuffer(1, len, a.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++){
+        var t = i / len;
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.2);
+      }
+      var src = a.createBufferSource(); src.buffer = buf;
+      var bp = a.createBiquadFilter(); bp.type = type || "bandpass";
+      bp.frequency.setValueAtTime(f0, a.currentTime);
+      bp.frequency.exponentialRampToValueAtTime(f1, a.currentTime + dur);
+      bp.Q.value = 1.2;
+      var g = a.createGain(); g.gain.value = gain;
+      src.connect(bp); bp.connect(g); g.connect(a.destination);
+      src.start();
+    }
+    return {
+      page: function(){ burst(0.32, 420, 1900, 0.09); },
+      clap: function(){
+        burst(0.14, 1400, 900, 0.16);
+        setTimeout(function(){ burst(0.12, 1700, 1000, 0.12); }, 70);
+        setTimeout(function(){ burst(0.16, 1200, 800, 0.10); }, 150);
+      }
+    };
+  })();
+
+  var soundBtn = document.getElementById("soundBtn");
+  var soundLbl = document.getElementById("soundLbl");
+  soundBtn.addEventListener("click", function(){
+    Sound.toggle(function(on){
+      soundBtn.setAttribute("aria-pressed", String(on));
+      soundBtn.setAttribute("aria-label", on ? "사운드 끄기" : "사운드 켜기");
+      soundLbl.textContent = on ? "사운드 켜짐" : "사운드";
+      document.getElementById("wave1").style.opacity = on ? 1 : .25;
+      document.getElementById("wave2").style.opacity = on ? 1 : .25;
+      if (on) toast("잔잔한 로파이를 켰어요");
+    });
+  });
+
+  /* ---------------------------------------------------------------- 모드 / 언어 / 전체화면 */
+  document.getElementById("modeSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-mode]"); if (!b) return;
+    if (b.dataset.mode === mode) return;
+    if (b.dataset.mode === "cut") { setMode("cut", {index:0}); index = 0; showSlide(0); }
+    else {
+      var keep = Math.min(index, TOTAL - 1);
+      setMode("scroll");
+      var target = panels[keep];
+      if (target) {
+        var y = target.getBoundingClientRect().top + window.scrollY - 78;
+        window.scrollTo({top: y, behavior: "smooth"});
+      }
+    }
+  });
+
+  function setLang(l){
+    lang = l;
+    root.dataset.lang = l;
+    root.setAttribute("lang", l);
+    Array.prototype.forEach.call(document.querySelectorAll("#langSeg button"), function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.lang === l));
+    });
+  }
+  document.getElementById("langSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-lang]"); if (!b || b.dataset.lang === lang) return;
+    setLang(b.dataset.lang);
+    toast(lang === "en" ? "English subtitles on" : "한국어로 표시");
+  });
+
+  document.getElementById("startScroll").addEventListener("click", function(){
+    var y = stage.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({top: y, behavior: "smooth"});
+  });
+  document.getElementById("startCut").addEventListener("click", function(){
+    index = 0; setMode("cut", {index:0}); showSlide(0);
+  });
+
+  var fsBtn = document.getElementById("fsBtn");
+  fsBtn.addEventListener("click", function(){
+    if (!document.fullscreenElement && root.requestFullscreen) {
+      root.requestFullscreen().catch(function(){ toast("이 브라우저에서는 전체화면을 쓸 수 없어요"); });
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  });
+
+  prevBtn.addEventListener("click", function(){ step(-1); });
+  nextBtn.addEventListener("click", function(){
+    if (index >= TOTAL) { toast("마지막 컷이에요"); return; }
+    step(1);
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.target.matches("input, textarea")) return;
+    if (mode === "cut") {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); step(1); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); step(-1); }
+      else if (e.key === "Escape" && document.fullscreenElement) { /* 브라우저 기본 동작 */ }
+    } else {
+      if (e.key === "ArrowRight") { setMode("cut", {index:0}); index = 0; showSlide(0); }
+    }
+  });
+
+  /* 스와이프 */
+  var tx = 0, ty = 0, tracking = false;
+  stage.addEventListener("touchstart", function(e){
+    if (mode !== "cut" || e.touches.length !== 1) return;
+    tracking = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, {passive:true});
+  stage.addEventListener("touchend", function(e){
+    if (!tracking) return; tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) { step(dx < 0 ? 1 : -1); }
+  }, {passive:true});
+
+  /* ---------------------------------------------------------------- 공감 박수 */
+  var KEY = "seonbom.ember.claps";
+  var claps = 0;
+  try { claps = parseInt(localStorage.getItem(KEY) || "0", 10) || 0; } catch(e){}
+  var clapN = document.getElementById("clapN");
+  var clapBtn = document.getElementById("clapBtn");
+  var clapNote = document.getElementById("clapNote");
+  clapN.textContent = claps.toLocaleString("ko-KR");
+
+  clapBtn.addEventListener("click", function(){
+    claps++;
+    try { localStorage.setItem(KEY, String(claps)); } catch(e){}
+    clapN.textContent = claps.toLocaleString("ko-KR");
+    sfx.clap();
+    var f = document.createElement("span");
+    f.className = "float1"; f.textContent = "+1";
+    clapBtn.appendChild(f);
+    setTimeout(function(){ f.remove(); }, 950);
+    if (claps === 1) clapNote.textContent = "고마워요. 이 박수는 이 기기에만 남아요.";
+    else if (claps >= 6) clapNote.textContent = "이 정도면 같이 새벽 새운 사이네요.";
+    clapBtn.animate && clapBtn.animate(
+      [{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],
+      {duration:220, easing:"ease-out"});
+  });
+
+  /* ---------------------------------------------------------------- 공유 */
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var url = location.href;
+    if (navigator.share) {
+      navigator.share({title:"새벽 3시의 작은 불씨", text:"8컷 웹툰 · AI 부업 도전기", url:url}).catch(function(){});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ toast("링크를 복사했어요"); },
+        function(){ toast("복사가 안 됐어요. 주소창의 링크를 복사해 주세요"); });
+    } else {
+      toast("주소창의 링크를 복사해 주세요");
+    }
+  });
+
+  /* ---------------------------------------------------------------- 토스트 */
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2200);
+  }
+
+  /* ---------------------------------------------------------------- 스크롤 리빌 */
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && mode === "scroll") {
+          en.target.style.transition = "opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)";
+          en.target.style.opacity = "1";
+          en.target.style.transform = "none";
+          io.unobserve(en.target);
+        }
+      });
+    }, {rootMargin: "0px 0px -12% 0px", threshold: 0.08});
+    panels.forEach(function(f, k){
+      if (k === 0) return;
+      f.style.opacity = "0";
+      f.style.transform = "translateY(22px)";
+      io.observe(f);
+    });
+  }
+
+  /* ---------------------------------------------------------------- 초기화 */
+  setLang("ko");
+  setMode("scroll");
+  updateProgress();
+
+  // 이미지 로드 실패 시 안내
+  stage.addEventListener("error", function(e){
+    var t = e.target;
+    if (t && t.tagName === "IMG") {
+      t.parentNode.style.minHeight = "320px";
+      t.alt = "이미지를 불러오지 못했어요";
+      t.style.background = "linear-gradient(135deg,#141a28,#0b0e18)";
+    }
+  }, true);
+})();
+</script>
+<noscript>
+  <p style="max-width:640px;margin:90px auto;padding:20px;border:1px solid #333;border-radius:14px">
+    이 웹툰 뷰어는 자바스크립트가 필요합니다. 이미지는 <code>cuts/01.jpg</code> ~ <code>cuts/08.jpg</code> 에 있습니다.
+  </p>
+</noscript>
+</body>
+</html>

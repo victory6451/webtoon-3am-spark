@@ -1,0 +1,104 @@
+{
+  "title": "새벽 3시의 작은 불씨",
+  "title_en": "A Small Ember at 3 A.M.",
+  "subtitle": "8컷 · 버전 A",
+  "tag": "AI 부업 · 공모전 도전기",
+  "cuts": [
+    {
+      "no": 1,
+      "time": "AM 03:02",
+      "ko": {
+        "nar": "통장 잔고를 확인했다. 잠이 확 달아났다.",
+        "quote": "“4,120원. 커피 한 잔이면 끝이네.”"
+      },
+      "en": {
+        "nar": "Checked my bank balance. Suddenly I wasn't sleepy at all.",
+        "quote": "“4,120 won left. One coffee and I'm done.”"
+      }
+    },
+    {
+      "no": 2,
+      "time": "AM 03:11",
+      "ko": {
+        "nar": "꺼 둔 노트북이 혼자 켜졌다.",
+        "line": "자지 마. 10분이면 공모전 하나 더 낼 수 있어."
+      },
+      "en": {
+        "nar": "The laptop I shut off turned itself on.",
+        "line": "Don't sleep. Ten minutes and you can enter one more contest."
+      }
+    },
+    {
+      "no": 3,
+      "time": "AM 03:24",
+      "ko": {
+        "nar": "손바닥만 한 불꽃이, 이상하게 든든했다.",
+        "line": "나는 불씨. 네 아이디어에 불을 붙여 줄게."
+      },
+      "en": {
+        "nar": "A flame the size of my palm. Somehow it felt reassuring.",
+        "line": "I'm Ember. I'll set fire to those ideas in your head."
+      }
+    },
+    {
+      "no": 4,
+      "time": "AM 03:48",
+      "ko": {
+        "nar": "검색만 하던 밤에, 처음으로 지원서를 쓰기 시작했다.",
+        "line": "공모전 12개 · 마감 임박 3"
+      },
+      "en": {
+        "nar": "That night I stopped searching and started writing an application.",
+        "line": "12 contests open · 3 closing soon"
+      }
+    },
+    {
+      "no": 5,
+      "time": "AM 04:20",
+      "ko": {
+        "nar": "새벽 4시 20분, 손이 멈췄다.",
+        "line": "탈락 메일... 세 통째."
+      },
+      "en": {
+        "nar": "4:20 a.m. My hand stopped.",
+        "line": "Three rejection emails."
+      }
+    },
+    {
+      "no": 6,
+      "time": "AM 06:15",
+      "ko": {
+        "nar": "당선 메일 한 통. 새벽 6시 15분.",
+        "line": "붙었어! 이거 붙었어!"
+      },
+      "en": {
+        "nar": "One acceptance email. 6:15 a.m.",
+        "line": "I got in! I actually got in!"
+      }
+    },
+    {
+      "no": 7,
+      "time": "AM 07:10",
+      "ko": {
+        "nar": "새벽 7시 10분, 창밖이 밝아지고 있었다.",
+        "line": "이제 좀 자. 해 뜨면 또 할 거 있잖아."
+      },
+      "en": {
+        "nar": "7:10 a.m. The window was already glowing.",
+        "line": "Now get some sleep. Sunrise means there's more to do, right?"
+      }
+    },
+    {
+      "no": 8,
+      "time": "AM 08:05",
+      "ko": {
+        "nar": "부업 수익: 아직 0원. 그래도 노트북은 오늘도 켜져 있다.",
+        "line": "이렇게 된 거, 1등까지 가보자고!"
+      },
+      "en": {
+        "nar": "Side income: still 0 won. The laptop is on again tonight.",
+        "line": "Well then — let's go all the way to first place!"
+      }
+    }
+  ]
+}
